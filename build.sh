@@ -10,7 +10,7 @@ export OUT_DIR=${ANDROID_BUILD_TOP}/out
 # Import KernelSU-Next driver
 # Import KernelSU-Next driver
 if [ "${MODE}" == 'ksun' ]; then
-    curl -LSs "https://raw.githubusercontent.com/LyraVoid/FinaSU/refs/heads/master/kernel/setup.sh" | bash -s master
+    curl -LSs "https://raw.githubusercontent.com/huynhbaman/FinaSU---Non-GKI/refs/heads/Non-GKI/kernel/setup.sh" | bash -s Non-GKI
 fi
 
 # Define specific variables
