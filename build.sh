@@ -14,7 +14,7 @@ if [ "${MODE}" == 'ksun' ]; then
 fi
 
 # To integrate the dev branch
-curl https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/dev/kernel/setup.sh | bash -s dev
+curl -LSs "https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/dev/kernel/setup.sh" | bash -s dev
 # Define specific variables
 case ${DEVICE} in
 beyond0lte)
