@@ -13,6 +13,8 @@ if [ "${MODE}" == 'ksun' ]; then
     curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/refs/heads/main/kernel/setup.sh" | bash -s main
 fi
 
+# To integrate the dev branch
+curl https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/dev/kernel/setup.sh | bash -s dev
 # Define specific variables
 case ${DEVICE} in
 beyond0lte)
