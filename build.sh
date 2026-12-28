@@ -10,7 +10,7 @@ export OUT_DIR=${ANDROID_BUILD_TOP}/out
 # Import KernelSU-Next driver
 # Import KernelSU-Next driver
 if [ "${MODE}" == 'ksun' ]; then
-    curl -LSs "https://raw.githubusercontent.com/midori01/KernelSU/refs/heads/main/kernel/setup.sh" | bash -s main
+    curl -LSs "https://raw.githubusercontent.com/Infinity-X-Project/KernelSU-Next/refs/heads/legacy-4.14/kernel/setup.sh" | bash -s legacy-4.14
 fi
 
 # To integrate the dev branch
