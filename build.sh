@@ -15,6 +15,22 @@ fi
 
 # To integrate the dev branch
 curl -LSs "https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/master/kernel/setup.sh" | bash -s master
+
+if [ "${MODE}" == 'ksun' ] && [ -f "${ANDROID_BUILD_TOP}/drivers/kernelsu/compat/uaccess.h" ]; then
+    KSU_UACCESS="${ANDROID_BUILD_TOP}/drivers/kernelsu/compat/uaccess.h"
+    sed -i \
+        -e 's/^#define[[:space:]]\+strncpy_from_user_nofault[[:space:]].*$/#define strncpy_from_user_nofault(dst, src, count) strncpy_from_user(dst, src, count)/' \
+        -e 's/^#define[[:space:]]\+copy_from_user_nofault[[:space:]].*$/#define copy_from_user_nofault(dst, src, count) copy_from_user(dst, src, count)/' \
+        -e 's/^#define[[:space:]]\+copy_to_user_nofault[[:space:]].*$/#define copy_to_user_nofault(dst, src, count) copy_to_user(dst, src, count)/' \
+        "$KSU_UACCESS"
+
+    cat >> "$KSU_UACCESS" <<'EOF'
+
+#ifndef strscpy_pad
+#define strscpy_pad(dst, src, count) strlcpy(dst, src, count)
+#endif
+EOF
+fi
 # Define specific variables
 case ${DEVICE} in
 beyond0lte)
